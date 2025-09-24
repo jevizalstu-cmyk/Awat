@@ -1,0 +1,28 @@
+{
+  "name": "my-tailwind-app",
+  "version": "1.0.0",
+  "main": "index.js",
+  "devDependencies": {
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2",
+    "ts-node": "^10.9.2",
+    "nodemon": "^3.1.10",
+    "concurrently": "^8.2.0",
+    "@types/node": "^24.5.2",
+    "@types/express": "^5.0.3",
+    "@types/cors": "^2.8.19"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "cors": "^2.8.5",
+    "axios": "^1.12.2",
+    "mysql2": "^3.15.0"
+  },
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run watch:css\"",
+    "server": "nodemon --watch \"src/**/*.ts\" --exec \"ts-node src/index.ts\"",
+    "watch:css": "node_modules\\.bin\\tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  }
+}
